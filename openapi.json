@@ -1,0 +1,62 @@
+{
+ "openapi":"3.0.3",
+ "info":{"title":"Cache Story","version":"v1.1.2","x-rev":"590a542db8b144ca73a1a03b1a4af148df00cd87"},
+ "paths":{
+  "/hello":{
+   "delete":{
+    "tags":["Greeting"],"summary":"Clear","description":"Clear removes all saved greetings.",
+    "operationId":"Clear",
+    "responses":{
+     "200":{
+      "description":"OK",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/UsecaseClearOutput"}}}
+     },
+     "500":{
+      "description":"Internal Server Error",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/RestErrResponse"}}}
+     }
+    }
+   },
+   "get":{
+    "tags":["Greeting"],"summary":"Hello World","description":"Greeter says hello.",
+    "operationId":"HelloWorld",
+    "parameters":[
+     {"name":"name","in":"query","schema":{"type":"string","default":"World"}},
+     {
+      "name":"locale","in":"query","required":true,
+      "schema":{"enum":["en-US","ru-RU"],"type":"string"}
+     }
+    ],
+    "responses":{
+     "200":{
+      "description":"OK",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/UsecaseHelloOutput"}}}
+     },
+     "400":{
+      "description":"Bad Request",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/RestErrResponse"}}}
+     },
+     "500":{
+      "description":"Internal Server Error",
+      "content":{"application/json":{"schema":{"$ref":"#/components/schemas/RestErrResponse"}}}
+     }
+    }
+   }
+  }
+ },
+ "components":{
+  "schemas":{
+   "RestErrResponse":{
+    "type":"object",
+    "properties":{
+     "code":{"type":"integer","description":"Application-specific error code."},
+     "context":{"type":"object","additionalProperties":{},"description":"Application context."},
+     "error":{"type":"string","description":"Error message."},
+     "status":{"type":"string","description":"Status text."}
+    }
+   },
+   "UsecaseClearOutput":{"type":"object","properties":{"affected":{"type":"integer"}}},
+   "UsecaseHelloOutput":{"type":"object","properties":{"message":{"type":"string"}}}
+  }
+ }
+}
