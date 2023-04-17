@@ -2,7 +2,7 @@
 
 # Cache Story
 
-Version: v1.1.3
+Version: v1.1.4
 
 [Schema](openapi.json).
 
