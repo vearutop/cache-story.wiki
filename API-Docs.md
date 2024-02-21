@@ -2,7 +2,7 @@
 
 # Cache Story
 
-Version: branch
+Version: v1.1.6
 
 [Schema](openapi.json).
 
