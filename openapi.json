@@ -1,6 +1,6 @@
 {
  "openapi":"3.0.3",
- "info":{"title":"Cache Story","version":"branch","x-rev":"f92881484702479171d7783617a4cb8bf7e64a02"},
+ "info":{"title":"Cache Story","version":"branch","x-rev":"65839aeec5eff48641765c1cc182e5945ed8253b"},
  "paths":{
   "/hello":{
    "delete":{
